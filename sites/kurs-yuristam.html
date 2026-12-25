@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>«Можно просто спросить?» Курс переговоров для юристов</title>
+<meta property="og:type" content="website"><meta property="og:title" content="Курс переговоров для юристов"><meta property="og:description" content="Ответьте клиенту и посмотрите, чем кончится разговор. Концепция страницы курса."><meta property="og:url" content="https://samyra1xz.github.io/tg-demo/sites/kurs-yuristam.html"><meta property="og:image" content="https://samyra1xz.github.io/tg-demo/sites/img/kurs-yuristam.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="750"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Шесть недель о том, как юристу вести первый разговор, называть цену и находить клиентов. Концепция страницы, данные придуманы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Literata:opsz,wght@7..72,400..700&display=swap">
+<style>
+/* ОБЩЕЕ. В Tilda: шрифты и цвета в настройках сайта */
+:root{--pen:#1b2fb8;--pen-d:#13228c;--ink:#11152a;--soft:#545a72;--mark:#f6ee52;--pale:#edeff8;--hair:#c9cde0;
+  --serif:"Literata",Georgia,"Times New Roman",serif;--sans:"Commissioner","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font:400 18px/1.55 var(--sans);color:var(--ink);background:#fff;overflow-x:clip}
+.w{max-width:1200px;margin:0 auto;padding-inline:24px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(36px,4.6vw,62px)}
+p{text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 28px;border:0;border-radius:6px;background:var(--pen);color:#fff;font:600 18px/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background-color .2s}
+.btn:hover{background:var(--pen-d)}
+mark{background:linear-gradient(var(--mark),var(--mark)) 0 62%/100% 62% no-repeat;color:inherit;padding:0 .08em;margin:0 -.08em}
+
+/* ШАПКА */
+.bar{display:flex;align-items:center;gap:28px;padding-block:14px}
+.bar b{font:600 21px/1.2 var(--serif);letter-spacing:-.02em;margin-right:auto}
+.bar nav{display:flex;gap:26px}
+.bar nav a,.bar>a{text-decoration:none;min-height:44px;display:flex;align-items:center}
+.bar nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+.bar>a{font-weight:600;color:var(--pen)}
+.sample{background:var(--ink);color:#fff;text-align:center;font-size:16px;line-height:1.35;padding:9px 20px}
+
+/* ПЕРВЫЙ ЭКРАН */
+.hero{padding-block:clamp(30px,5vw,64px) clamp(70px,9vw,120px);display:grid;gap:44px}
+h1{font-size:clamp(55px,16vw,72px);color:var(--pen);line-height:.95;letter-spacing:-.045em;margin-left:-.02em}
+.hero .sub{font-size:clamp(19px,1.7vw,23px);line-height:1.45;margin-top:28px;max-width:27em}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:30px}
+.hero .cta span{color:var(--soft);max-width:15em;line-height:1.35}
+
+/* ВСТАВКА 1: разговор (T123) */
+.chat{border:2px solid var(--ink);border-radius:14px;background:#fff;display:flex;flex-direction:column;min-height:590px;overflow:hidden}
+.chat .hd{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:2px solid var(--ink)}
+.chat .hd b{font-weight:600}
+.chat .hd span{margin-left:auto;color:var(--soft);font-size:16px}
+.chat .log{flex:1;padding:20px 18px 8px;display:flex;flex-direction:column;gap:10px;background:var(--pale)}
+.bub{max-width:86%;padding:12px 16px;border-radius:14px;line-height:1.4;font-size:18px}
+.bub.in{align-self:flex-start;background:#fff;border-bottom-left-radius:3px}
+.bub.out{align-self:flex-end;background:var(--pen);color:#fff;border-bottom-right-radius:3px}
+.bub.note{align-self:stretch;max-width:none;background:var(--mark);border-radius:4px;margin-top:6px}
+.bub.note b{display:block;font:600 21px/1.25 var(--serif);letter-spacing:-.015em;margin-bottom:4px}
+.dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--soft);margin-right:5px;animation:dot 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:none}30%{transform:translateY(-5px)}}
+@keyframes pop{from{transform:translateY(10px) scale(.97)}to{transform:none}}
+.pop{animation:pop .28s cubic-bezier(.2,.9,.3,1.2)}
+.chat .ans{padding:14px 18px 18px;display:grid;gap:8px;background:var(--pale)}
+.chat .ans p{color:var(--soft);font-size:16px}
+.chat .ans button{min-height:48px;text-align:left;padding:10px 16px;border:1.5px solid var(--pen);border-radius:10px;background:#fff;color:var(--pen-d);font:500 17px/1.35 var(--sans);cursor:pointer;transition:background-color .2s,color .2s}
+@media (hover:hover){.chat .ans button:hover{background:var(--pen);color:#fff}}
+.chat .ans .two{display:flex;gap:8px;flex-wrap:wrap}
+.chat .ans .two button{flex:1 1 170px;text-align:center}
+.chat .ans .two button:last-child{background:var(--pen);color:#fff}
+
+/* ВСТАВКА 2: калькулятор (T123) */
+.calc{background:var(--pen);color:#fff;padding-block:clamp(70px,9vw,120px)}
+.calc :focus-visible{outline-color:var(--mark)}
+.calc .g{display:grid;gap:44px;margin-top:clamp(34px,4.5vw,60px)}
+.calc label{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;padding:10px 0 4px}
+.calc output{font:600 27px/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+.calc input{grid-column:1/-1;appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;cursor:pointer;margin:0}
+.calc input::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--mark) var(--p,50%),rgba(255,255,255,.38) var(--p,50%))}
+.calc input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12.5px;border-radius:50%;background:var(--mark);border:0}
+.calc input::-moz-range-track{height:3px;background:rgba(255,255,255,.38)}
+.calc input::-moz-range-progress{height:3px;background:var(--mark)}
+.calc input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--mark);border:0}
+.big{font:600 clamp(64px,9.6vw,132px)/.9 var(--serif);letter-spacing:-.05em;color:var(--mark);font-variant-numeric:tabular-nums}
+.big{margin-left:-.05em}.big small{font-size:.3em;letter-spacing:-.02em;margin-left:.55em}
+.calc .res>p{margin-top:16px;max-width:30em;font-size:19px}
+.days{display:grid;grid-template-columns:repeat(22,1fr);grid-auto-flow:row;gap:3px;margin-top:28px}
+.days i{aspect-ratio:1;border:1px solid rgba(255,255,255,.42);border-radius:2px;transition:background-color .25s,border-color .25s}
+.days i.on{background:var(--mark);border-color:var(--mark)}
+.days i.half{background:linear-gradient(0deg,var(--mark) 50%,transparent 50%);border-color:var(--mark)}
+.calc .cap{font-size:16px;margin-top:10px;color:#dfe3ff}
+
+/* ПРОГРАММА */
+.prog{padding-block:clamp(80px,10vw,140px);display:grid;gap:36px}
+.prog .l p{margin-top:20px;max-width:22em;color:var(--soft)}
+details{border-top:1.5px solid var(--ink)}
+details:last-of-type{border-bottom:1.5px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr 28px;gap:4px 18px;padding:22px 0;align-items:center;font:600 clamp(22px,2.2vw,29px)/1.2 var(--serif);letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary small{grid-column:1;font:400 17px/1.3 var(--sans);letter-spacing:0;color:var(--soft)}
+summary::after{content:"";grid-column:2;grid-row:1/span 2;width:20px;height:20px;justify-self:end;background:linear-gradient(var(--pen),var(--pen)) center/100% 2.5px no-repeat,linear-gradient(var(--pen),var(--pen)) center/2.5px 100% no-repeat;transition:background-size .25s}
+details[open]>summary::after{background-size:100% 2.5px,2.5px 0}
+summary:hover{color:var(--pen)}
+details .in{padding:0 46px 28px 0;display:grid;gap:14px;max-width:38em}
+details ul{padding-left:1.1em;display:grid;gap:6px}
+details li::marker{color:var(--pen)}
+
+/* ВСТАВКА 3: правки (T123) */
+.edit{background:var(--pale);padding-block:clamp(70px,9vw,120px)}
+.edit .top{display:grid;gap:20px}
+.edit .top p{max-width:32em}
+.tabs{display:inline-flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;margin-top:34px;background:#fff}
+.tabs button{min-height:48px;padding:0 20px;border:0;border-right:1.5px solid var(--ink);background:none;font:500 17px/1 var(--sans);color:inherit;cursor:pointer}
+.tabs button:last-child{border:0}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.sheet{display:grid;gap:26px;margin-top:22px}
+.paper{background:#fff;padding:clamp(26px,4.6vw,62px) clamp(20px,5vw,66px);font:400 clamp(18px,1.55vw,21px)/1.72 var(--serif);box-shadow:0 1px 0 var(--hair),0 18px 40px -26px rgba(17,21,42,.4)}
+.paper p+p{margin-top:1.1em}
+.paper del{color:var(--soft);text-decoration:line-through;text-decoration-color:#c2341d;text-decoration-thickness:1.5px}
+.paper ins{color:var(--pen);text-decoration:none;background:linear-gradient(var(--pen),var(--pen)) 0 100%/100% 1.5px no-repeat}
+.paper sup{font:600 14px/1 var(--sans);color:var(--pen);margin-left:2px}
+.sheet[data-m=was] ins,.sheet[data-m=was] sup,.sheet[data-m=now] del,.sheet[data-m=now] sup{display:none}
+.sheet[data-m=was] del,.sheet[data-m=now] ins{color:inherit;text-decoration:none;background:none}
+.notes{list-style:none;padding:0;display:grid;gap:18px;align-content:start}
+.notes li{display:grid;grid-template-columns:26px 1fr;line-height:1.45}
+.notes li b{color:var(--pen);font-weight:600}
+.sheet:not([data-m=fix]) .notes li{opacity:.62}
+
+/* СПИКЕР */
+.spk{padding-block:clamp(80px,10vw,140px);display:grid;gap:40px}
+.ph{width:min(240px,64vw);aspect-ratio:3/4;border:1.5px dashed var(--pen);display:grid;place-items:center;text-align:center;color:var(--pen);font:400 20px/1.35 var(--serif);padding:20px}
+.spk .t>p{margin-top:20px;max-width:32em}
+.blank{margin-top:30px;display:grid;gap:4px;max-width:680px}
+.blank div{display:flex;align-items:flex-end;gap:12px;min-height:46px}
+.blank dt{white-space:nowrap}
+.blank dd{margin:0;flex:1;border-bottom:1.5px solid var(--hair);color:var(--soft);font-size:16px;text-align:right;line-height:1.3;padding-bottom:4px}
+
+/* ТАРИФЫ */
+.plans{padding-bottom:clamp(80px,10vw,140px)}
+.plans .cond{margin-top:16px;color:var(--soft)}
+.plan{display:grid;gap:16px;padding:30px 0;border-top:1.5px solid var(--ink)}
+.plan:last-child{border-bottom:1.5px solid var(--ink)}
+.plan h3{font-size:clamp(27px,2.5vw,34px)}
+.plan ul{list-style:none;padding:0;display:grid;gap:6px;color:var(--ink)}
+.plan .pr{font:600 clamp(34px,3.2vw,44px)/1 var(--serif);letter-spacing:-.035em;white-space:nowrap}
+.plan .btn{background:none;color:var(--pen);box-shadow:inset 0 0 0 2px var(--pen)}
+.plan .btn:hover,.plan.mid .btn{background:var(--pen);color:#fff}
+.plans-list{margin-top:44px}
+
+/* ВОПРОСЫ */
+.faq{padding-bottom:clamp(80px,10vw,140px);display:grid;gap:36px}
+
+/* ЗАПИСЬ */
+.join{background:var(--ink);color:#fff;padding-block:clamp(70px,9vw,120px)}
+.join .g{display:grid;gap:44px}
+.join .g>div>p{margin-top:20px;max-width:26em;color:#c8cce0}
+.join :focus-visible{outline-color:var(--mark)}
+.join form{display:grid;gap:22px}
+.join label.f{display:grid;gap:7px}
+.join input:not([type=radio]):not([type=checkbox]){height:58px;border:1.5px solid #7f86a6;border-radius:6px;background:transparent;color:#fff;font:400 19px/1 var(--sans);padding:0 18px;width:100%}
+.join input::placeholder{color:#a5abc6}
+.join fieldset{border:0;padding:0;display:grid;gap:8px}
+.join legend{padding:0;margin-bottom:7px}
+.pick{display:grid;gap:8px}
+.pick label{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:6px 18px;border:1.5px solid #7f86a6;border-radius:6px;cursor:pointer}
+.pick input,.ok input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick label:has(:checked){background:var(--mark);border-color:var(--mark);color:var(--ink);font-weight:600}
+.pick label:has(:focus-visible),.ok:has(:focus-visible){outline:3px solid var(--mark);outline-offset:3px}
+.ok{position:relative;display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;min-height:44px;font-size:17px;line-height:1.4}
+.ok i{width:26px;height:26px;border:1.5px solid #a5abc6;border-radius:5px;display:block}
+.ok :checked+i{background:var(--mark) linear-gradient(45deg,transparent 30%,transparent 30%) ;border-color:var(--mark)}
+.ok :checked+i::after{content:"";display:block;width:7px;height:13px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(42deg);margin:2px 0 0 8px}
+.join .btn{background:var(--mark);color:var(--ink)}
+.join .btn:hover{background:#fff}
+.er{color:#ffb9a8;min-height:1.5em;margin:0}
+.sent{display:none}
+.sent.on{display:block}
+.sent h3{font-size:34px;outline:0}
+.sent p{margin-top:14px;color:#c8cce0;max-width:30em}
+.sent .msg{background:#fff;color:var(--ink);border-radius:14px 14px 14px 3px;padding:20px 22px;margin-top:26px;max-width:460px;line-height:1.5;overflow-wrap:anywhere}
+.sent .msg b{display:block;font:600 22px/1.25 var(--serif);margin-bottom:8px}
+.sent button{margin-top:22px;background:none;border:0;color:#fff;font:inherit;text-decoration:underline;text-underline-offset:.25em;min-height:44px;cursor:pointer;padding:0}
+footer{padding-block:30px;font-size:16px;color:var(--soft);line-height:1.5}
+
+@media (max-width:480px){.chat{min-height:660px}}
+@media (max-width:899px){.bar nav{display:none}.calc .res{order:-1}}
+@media (min-width:900px){
+  .w{padding-inline:40px}
+  .hero{grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:56px;align-items:center}
+  h1{font-size:clamp(68px,7.5vw,106px)}
+  .calc .g{grid-template-columns:5fr 7fr;gap:80px}
+  .prog,.faq{grid-template-columns:4fr 7fr;gap:80px}
+  .prog .l{position:sticky;top:40px;align-self:start}
+  .edit .top{grid-template-columns:6fr 5fr;gap:60px;align-items:end}
+  .sheet{grid-template-columns:7.4fr 3.6fr;gap:44px}
+  .spk{grid-template-columns:300px 1fr;gap:80px}
+  .ph{width:300px}
+  .plan{grid-template-columns:3.2fr 4.6fr auto 190px;gap:36px;align-items:center}
+  .plan .pr{min-width:190px;text-align:right}
+  .join .g{grid-template-columns:5fr 6fr;gap:80px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="lib/nazad.css">
+</head>
+<body>
+<a class="nazad-top" href="index.html"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M15.500 9H3M8 3.500 2.500 9 8 14.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Все работы</span></a>
+
+<!-- TILDA: блок меню из категории «Меню» -->
+<p class="sample">Концепция. Данные и названия придуманы</p>
+<header class="w bar">
+  <b>Первый разговор</b>
+  <nav aria-label="Разделы"><a href="#chasy">Калькулятор</a><a href="#programma">Программа</a><a href="#tarify">Тарифы</a></nav>
+  <a href="#zapis">Записаться</a>
+</header>
+
+<main>
+<!-- TILDA: Zero Block слева (заголовок, текст, кнопка), справа HTML-элемент с кодом .chat -->
+<section class="w hero">
+  <div>
+    <h1>«Можно просто спросить?»</h1>
+    <p class="sub">Курс для юристов о&nbsp;переговорах и&nbsp;поиске клиентов. За&nbsp;шесть недель вы&nbsp;научитесь отвечать на&nbsp;этот вопрос так, чтобы разговор заканчивался <mark>договором или спокойным&nbsp;«нет»</mark>.</p>
+    <div class="cta"><a class="btn" href="#zapis">Записаться на курс</a><span>Старт 2 февраля, занятия по&nbsp;вторникам</span></div>
+  </div>
+  <div class="chat" id="chat">
+    <div class="hd"><b>Новый клиент</b><span id="chN">Разговор 1 из 3</span></div>
+    <div class="log" id="chLog" aria-live="polite"><div class="bub in">Здравствуйте! Можно просто спросить? Там вопрос минут на&nbsp;пять, документы сейчас скину</div></div>
+    <div class="ans" id="chAns"></div>
+  </div>
+</section>
+
+<!-- TILDA: блок T123, код секции целиком -->
+<section class="calc" id="chasy">
+  <div class="w">
+    <h2>Сколько часов уходит на «просто спросить»</h2>
+    <div class="g">
+      <div id="cIn">
+        <label>Бесплатных разговоров в неделю<output id="o1"></output><input type="range" id="r1" min="0" max="20" value="7"></label>
+        <label>Минут на каждый, вместе с перепиской<output id="o2"></output><input type="range" id="r2" min="10" max="90" step="5" value="40"></label>
+        <label>Становятся клиентами, из десяти<output id="o3"></output><input type="range" id="r3" min="0" max="10" value="2"></label>
+        <label>Час вашей работы, ₽<output id="o4"></output><input type="range" id="r4" min="1000" max="15000" step="500" value="4000"></label>
+      </div>
+      <div class="res">
+        <div class="big"><span id="cH">16</span><small id="cU">часов в месяц</small></div>
+        <p id="cT" aria-live="polite"></p>
+        <div class="days" id="days" aria-hidden="true"></div>
+        <p class="cap">Рабочий месяц: 22 дня по&nbsp;8&nbsp;часов. Жёлтое ушло на&nbsp;разговоры, после которых договора не&nbsp;было.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TILDA: слева текст, справа стандартный блок-аккордеон, каждая неделя отдельной карточкой -->
+<section class="w prog" id="programma">
+  <div class="l"><h2>Шесть недель</h2><p>Одно занятие в&nbsp;неделю, полтора часа. Между занятиями одна задача на&nbsp;живом материале: ваше письмо, ваш звонок, ваша цена.</p></div>
+  <div>
+    <details open><summary>Первый разговор<small>1 неделя</small></summary><div class="in"><ul><li>Где заканчивается знакомство и&nbsp;начинается работа</li><li>Пять вопросов, по&nbsp;которым видно, ваша&nbsp;ли это задача</li><li>Как закончить на&nbsp;пятнадцатой минуте и&nbsp;не&nbsp;обидеть</li></ul><p><mark>Останется:</mark> ваш сценарий первого звонка на&nbsp;одной странице.</p></div></details>
+    <details><summary>Слушать и не консультировать<small>2 неделя</small></summary><div class="in"><ul><li>Почему подробный бесплатный ответ не&nbsp;приближает договор</li><li>Как показать, что вы&nbsp;поняли задачу, и&nbsp;не&nbsp;решать её на&nbsp;месте</li><li>Разбор записи учебного звонка по&nbsp;ролям</li></ul><p><mark>Останется:</mark> список вопросов под вашу специализацию.</p></div></details>
+    <details><summary>Назвать цену<small>3 неделя</small></summary><div class="in"><ul><li>Из&nbsp;чего складывается сумма и&nbsp;как объяснить это без таблиц</li><li>Два варианта вместо одного: объём разный, качество одинаковое</li><li>Что делать с&nbsp;паузой после цифры</li></ul><p><mark>Останется:</mark> предложение клиенту на&nbsp;полстраницы.</p></div></details>
+    <details><summary>«Дорого», «подумаю», «сравню»<small>4 неделя</small></summary><div class="in"><ul><li>Что человек имеет в&nbsp;виду на&nbsp;самом деле и&nbsp;как это спросить</li><li>Когда уступать и&nbsp;что просить взамен</li><li>Как отказаться от&nbsp;клиента и&nbsp;остаться в&nbsp;хороших отношениях</li></ul><p><mark>Останется:</mark> ответы на&nbsp;семь частых возражений вашими словами.</p></div></details>
+    <details><summary>Переговоры с другой стороной<small>5 неделя</small></summary><div class="in"><ul><li>Подготовка: чего хотите вы, чего они и&nbsp;что будет, если не&nbsp;договоритесь</li><li>Письмо, после которого садятся разговаривать</li><li>Учебные переговоры в&nbsp;парах с&nbsp;разбором</li></ul><p><mark>Останется:</mark> карта подготовки к&nbsp;переговорам.</p></div></details>
+    <details><summary>Откуда приходят клиенты<small>6 неделя</small></summary><div class="in"><ul><li>Рекомендации: как просить о&nbsp;них без неловкости</li><li>Одна тема, одна площадка, один текст в&nbsp;неделю</li><li>Адвокатам: что сверить с&nbsp;правилами своей палаты до&nbsp;публикации</li></ul><p><mark>Останется:</mark> план на&nbsp;три месяца, который помещается в&nbsp;календарь.</p></div></details>
+  </div>
+</section>
+
+<!-- TILDA: заголовок обычным блоком, письмо с переключателем в T123 -->
+<section class="edit">
+  <div class="w">
+    <div class="top"><h2>Домашняя работа с&nbsp;правками</h2><p>Правим в&nbsp;том виде, к&nbsp;которому вы&nbsp;привыкли: лишнее красным, новое синим, комментарии на&nbsp;полях. Учебный пример, третья неделя.</p></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Версия письма"><button type="button" data-m="was" aria-pressed="false">Было</button><button type="button" data-m="fix" aria-pressed="true">Правки</button><button type="button" data-m="now" aria-pressed="false">Стало</button></div>
+    <div class="sheet" id="sheet" data-m="fix">
+      <div class="paper">
+        <p>Сергей Петрович, добрый день.</p>
+        <p><del>В&nbsp;ответ на&nbsp;Ваш запрос сообщаем, что наша компания готова оказать полный спектр юридических услуг на&nbsp;высоком профессиональном уровне.</del> <ins>Вы&nbsp;просили проверить договор аренды склада до&nbsp;подписания. Возьмусь.</ins><sup>1</sup></p>
+        <p><del>Стоимость определяется индивидуально в&nbsp;зависимости от&nbsp;сложности.</del> <ins>Это 18&nbsp;000&nbsp;₽ и&nbsp;три рабочих дня. Получите список рисков и&nbsp;готовые формулировки, которые можно отправить арендодателю.</ins><sup>2</sup></p>
+        <p><del>Надеемся на&nbsp;плодотворное сотрудничество.</del> <ins>Если подходит, ответьте «да» и&nbsp;пришлите проект договора до&nbsp;четверга.</ins><sup>3</sup></p>
+      </div>
+      <ol class="notes">
+        <li><b>1</b><span>«Полный спектр» не&nbsp;читают. Повторите задачу клиента его словами, и&nbsp;он&nbsp;поймёт, что его услышали.</span></li>
+        <li><b>2</b><span>«Индивидуально» звучит как «дорого». Назовите сумму, срок и&nbsp;то, что останется на&nbsp;руках.</span></li>
+        <li><b>3</b><span>Надежда не&nbsp;действие. Попросите об&nbsp;одном простом шаге и&nbsp;поставьте день.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- TILDA: Zero Block или готовый блок «О спикере», фото заменить -->
+<section class="w spk">
+  <div class="ph">Место для фото спикера<br>3 × 4</div>
+  <div class="t">
+    <h2>Кто ведёт курс</h2>
+    <p>Блок пока пустой, и&nbsp;это честнее, чем фото из&nbsp;банка и&nbsp;чужие регалии. Здесь будут имя, практика и&nbsp;два-три факта, которые юрист сможет проверить сам.</p>
+    <dl class="blank"><div><dt>Имя</dt><dd>пришлёт заказчик</dd></div><div><dt>Практика</dt><dd>отрасль и чем занимается сейчас</dd></div><div><dt>Где проверить</dt><dd>реестр, публикация, запись выступления</dd></div></dl>
+  </div>
+</section>
+
+<!-- TILDA: Zero Block, кнопки ведут на #zapis, название тарифа передаёт код из T123 внизу -->
+<section class="w plans" id="tarify">
+  <h2>Три способа пройти курс</h2>
+  <p class="cond">Цены условные, их поставит заказчик.</p>
+  <div class="plans-list">
+    <div class="plan"><h3>Сам</h3><ul><li>Записи шести занятий</li><li>Все шаблоны и&nbsp;сценарии</li></ul><div class="pr">14 900 ₽</div><a class="btn" href="#zapis" data-plan="0">Выбрать</a></div>
+    <div class="plan mid"><h3><mark>С правками</mark></h3><ul><li>Живые занятия и&nbsp;записи</li><li>Правки к&nbsp;каждой домашней работе</li><li>Учебные переговоры в&nbsp;паре</li></ul><div class="pr">29 900 ₽</div><a class="btn" href="#zapis" data-plan="1">Выбрать</a></div>
+    <div class="plan"><h3>Лично</h3><ul><li>Всё из&nbsp;«С&nbsp;правками»</li><li>Три часа один на&nbsp;один</li><li>Разбор вашего реального звонка</li></ul><div class="pr">59 900 ₽</div><a class="btn" href="#zapis" data-plan="2">Выбрать</a></div>
+  </div>
+</section>
+
+<!-- TILDA: стандартный аккордеон -->
+<section class="w faq">
+  <h2>Что спрашивают до оплаты</h2>
+  <div>
+    <details><summary>Клиенты точно появятся?</summary><div class="in"><p>Обещать этого нельзя, и&nbsp;мы&nbsp;не&nbsp;обещаем. Курс даёт навык и&nbsp;заготовки. Сколько придёт клиентов, зависит от&nbsp;вашей практики, региона и&nbsp;того, как часто вы&nbsp;будете этим пользоваться.</p></div></details>
+    <details><summary>Я адвокат. Мне это подходит?</summary><div class="in"><p>Занятия о&nbsp;разговоре, цене и&nbsp;переговорах подходят. Перед шестой неделей сверьте план продвижения с&nbsp;правилами своей палаты: на&nbsp;занятии разберём, какие вопросы ей&nbsp;задать.</p></div></details>
+    <details><summary>Сколько времени нужно в неделю?</summary><div class="in"><p>Полтора часа на&nbsp;занятие и&nbsp;около часа на&nbsp;задачу. Задача всегда из&nbsp;вашей текущей работы, поэтому лишнего писать не&nbsp;придётся.</p></div></details>
+  </div>
+</section>
+
+<!-- TILDA: стандартная форма, приём заявок в Telegram подключается в настройках сайта -->
+<section class="join" id="zapis">
+  <div class="w g">
+    <div><h2>Записаться</h2><p>Напишем в&nbsp;течение рабочего дня, ответим на&nbsp;вопросы и&nbsp;пришлём ссылку на&nbsp;оплату. До&nbsp;оплаты вы&nbsp;ни&nbsp;к&nbsp;чему не&nbsp;обязаны.</p></div>
+    <div>
+      <form id="form" novalidate>
+        <label class="f">Имя<input id="fn" autocomplete="name" maxlength="60"></label>
+        <label class="f">Telegram или почта<input id="fc" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80" placeholder="@nickname или name@mail.ru"></label>
+        <fieldset><legend>Как хотите пройти курс</legend><div class="pick" id="pick">
+          <label><input type="radio" name="plan" value="0"><span>Сам</span><span>14 900 ₽</span></label>
+          <label><input type="radio" name="plan" value="1" checked><span>С правками</span><span>29 900 ₽</span></label>
+          <label><input type="radio" name="plan" value="2"><span>Лично</span><span>59 900 ₽</span></label></div></fieldset>
+        <label class="ok"><input type="checkbox" id="fo"><i></i><span>Согласен на обработку персональных данных. Здесь будет ссылка на документ заказчика</span></label>
+        <p class="er" id="er" role="alert"></p>
+        <button class="btn" type="submit">Отправить заявку</button>
+      </form>
+      <div class="sent" id="sent"><h3 tabindex="-1" id="sH"></h3><p>На рабочем сайте в&nbsp;эту секунду организатор получил&nbsp;бы сообщение:</p><div class="msg" id="sM"></div><button type="button" id="sA">Отправить ещё одну</button></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="w">Концепция страницы. Курс, цены, дата и&nbsp;примеры переписки придуманы, заявки никуда не&nbsp;отправляются. Материалы курса не&nbsp;заменяют юридическую консультацию.</footer>
+
+<!-- ВСТАВКА 1. Разговор с клиентом -->
+<script>
+(function(){
+var S=[
+ {q:'Здравствуйте! Можно просто спросить? Там вопрос минут на\u00a0пять, документы сейчас скину',a:[
+  ['Да, конечно, присылайте','Супер! Вот договор, 34 страницы. И\u00a0ещё четыре допсоглашения','Минус вечер','Вы\u00a0уже работаете, а\u00a0о\u00a0цене речи не\u00a0было. Через час назвать её будет неловко.'],
+  ['Можно. За\u00a015\u00a0минут пойму, моя\u00a0ли это задача, и\u00a0назову цену. Завтра в\u00a011:00 или в\u00a016:30?','Давайте в\u00a011:00. Документы нужны сразу?','Есть граница и следующий шаг','Человек знает, сколько продлится разговор и\u00a0чем он\u00a0закончится. Документы откроете, когда договоритесь.'],
+  ['Консультация 5\u00a0000\u00a0₽, оплата вперёд','Ясно, спасибо','Честно, но рано','Он\u00a0ещё не\u00a0понял, за\u00a0что платит, и\u00a0ушёл к\u00a0тому, кто сначала задал вопрос.']]},
+ {q:'Дорого. Мне за\u00a0половину этой суммы предлагали',a:[
+  ['Давайте сравним состав. У\u00a0меня подготовка, два заседания и\u00a0переписка с\u00a0другой стороной. А\u00a0там?','Про заседания не\u00a0уточнял. Сейчас спрошу','Говорите о работе, а не о сумме','Цена осталась прежней, никто не\u00a0обиделся, а\u00a0сравнивать клиент теперь будет одинаковые вещи.'],
+  ['Хорошо, сделаю скидку 30%','А\u00a0если 50%?','Торг начался с вас','Скидка без встречной просьбы говорит, что первая цена была с\u00a0потолка.'],
+  ['Значит, и\u00a0качество там на\u00a0половину','Понятно. Всего доброго','Победа без клиента','Он\u00a0услышал не\u00a0про коллегу, а\u00a0про себя: будто выбирает плохо.']]},
+ {q:'Спасибо, я\u00a0подумаю',a:[
+  ['Хорошо, буду ждать','Прочитано вчера в\u00a019:40','Ждать можно долго','Вы\u00a0не\u00a0узнали, о\u00a0чём он\u00a0думает, и\u00a0не\u00a0договорились, когда вернётесь к\u00a0разговору.'],
+  ['А\u00a0что тут думать? Сроки идут','Не\u00a0надо на\u00a0меня давить','Верно по сути, мимо по тону','Срок важен, но\u00a0после такой фразы его слышат как угрозу.'],
+  ['Конечно. Обычно думают о\u00a0цене или о\u00a0том, нужен\u00a0ли юрист вообще. У\u00a0вас что?','Скорее второе. Вдруг само решится','Теперь понятно, о чём говорить','Можно честно сказать, в\u00a0каком случае юрист не\u00a0нужен. Такое запоминают и\u00a0возвращаются.']]}];
+var L=document.getElementById('chLog'),A=document.getElementById('chAns'),N=document.getElementById('chN'),k=0,busy=0,slow=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+function b(c,t){var d=document.createElement('div');d.className='bub '+c+' pop';d.textContent=t;L.appendChild(d);return d}
+function btn(t,f,p){var x=document.createElement('button');x.type='button';x.textContent=t;x.onclick=f;(p||A).appendChild(x);return x}
+function start(first){busy++;N.textContent='Разговор '+(k+1)+' из 3';if(!first){L.innerHTML='';b('in',S[k].q)}A.innerHTML='<p>Что ответите?</p>';S[k].a.forEach(function(o){btn(o[0],function(){go(o)})})}
+function go(o){var id=++busy;L.innerHTML='';b('in',S[k].q).classList.remove('pop');b('out',o[0]);A.innerHTML='';var d=b('in dots','');d.innerHTML='<i></i><i></i><i></i><span style="position:absolute;clip-path:inset(50%)">печатает</span>';
+ setTimeout(function(){if(id!==busy)return;d.remove();b('in',o[1]);setTimeout(function(){if(id!==busy)return;var n=b('note',''),h=document.createElement('b');h.textContent=o[2];n.appendChild(h);n.appendChild(document.createTextNode(o[3]));
+  var w=document.createElement('div');w.className='two';A.appendChild(w);btn('Ответить иначе',function(){start()},w);btn(k<2?'Следующий разговор':'Начать сначала',function(){k=(k+1)%3;start()},w)},slow?550:0)},slow?950:0)}
+start(true)})();
+</script>
+
+<!-- ВСТАВКА 2. Калькулятор часов -->
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var D=$('days'),c=[],W=22/5,i;for(i=0;i<176;i++){var e=document.createElement('i');D.appendChild(e);c.push(e)}
+function pl(n,a,b,d){var m=n%100,k=n%10;return m>10&&m<15?d:k===1?a:k>1&&k<5?b:d}
+function sp(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')}
+var cur=0,to=0,raf=0;
+function num(v){$('cH').textContent=Math.round(v)}
+function tick(){cur+=(to-cur)*.2;if(Math.abs(to-cur)<.3)cur=to;num(cur);raf=cur===to?0:requestAnimationFrame(tick)}
+function calc(){
+ var n=+$('r1').value,m=+$('r2').value,p=+$('r3').value,r=+$('r4').value,all=n*m*W/60,lost=all*(1-p/10),h=Math.round(lost);
+ $('o1').textContent=n;$('o2').textContent=m;$('o3').textContent=p;$('o4').textContent=sp(r);
+ ['r1','r2','r3','r4'].forEach(function(q){var x=$(q);x.style.setProperty('--p',(x.value-x.min)/(x.max-x.min)*100+'%')});
+ $('cU').textContent=pl(h,'час','часа','часов')+' в месяц';
+ var s=n*15*W/60*(1-p/10),t;
+ if(!h)t='Почти ничего не теряете. Возможно, этот курс вам и не нужен.';
+ else{t='Это '+sp(h*r/1000)+'\u00a0тысяч рублей вашего времени.';if(m>15)t+=' Если останавливать разговор на\u00a015-й\u00a0минуте, останется '+(Math.round(s)<1?'меньше часа':Math.round(s)+'\u00a0'+pl(Math.round(s),'час','часа','часов'))+'. Это арифметика, а\u00a0не\u00a0обещание.'}
+ $('cT').textContent=t;
+ var f=Math.floor(lost*2)/2;c.forEach(function(e,i){e.className=i+1<=f?'on':i<f?'half':''});
+ to=h;if(matchMedia('(prefers-reduced-motion:reduce)').matches){cur=h;num(h)}else if(!raf)raf=requestAnimationFrame(tick)}
+$('cIn').addEventListener('input',calc);calc()})();
+</script>
+
+<!-- ВСТАВКА 3. Правки -->
+<script>
+(function(){var t=document.getElementById('tabs'),s=document.getElementById('sheet');t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;s.dataset.m=b.dataset.m;[].forEach.call(t.children,function(x){x.setAttribute('aria-pressed',x===b)})})})();
+</script>
+
+<!-- ВСТАВКА 4. Тариф и форма. В Tilda отправку делает сама форма, остаётся только выбор тарифа -->
+<script>
+(function(){
+function $(i){return document.getElementById(i)}
+var P=[['Сам','14 900 ₽'],['С правками','29 900 ₽'],['Лично','59 900 ₽']],R=document.getElementsByName('plan');
+[].forEach.call(document.querySelectorAll('[data-plan]'),function(a){a.addEventListener('click',function(){R[a.dataset.plan].checked=true})});
+$('form').addEventListener('submit',function(e){e.preventDefault();var n=$('fn').value.trim(),c=$('fc').value.trim(),er=$('er');
+ var tg=c.replace(/^(https?:\/\/)?t\.me\//i,'').replace(/^@/,''),mail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c),tgok=/^[a-z][a-z0-9_]{4,31}$/i.test(tg);
+ if(!n){er.textContent='Напишите имя.';$('fn').focus();return}
+ if(!mail&&!tgok){er.textContent='Нужен ник вида @nickname или адрес почты.';$('fc').focus();return}
+ if(!$('fo').checked){er.textContent='Без согласия на обработку данных заявку принять нельзя.';$('fo').focus();return}
+ er.textContent='';var p=0;[].forEach.call(R,function(r,i){if(r.checked)p=i});
+ $('sH').textContent=n+', заявка принята';var m=$('sM');m.innerHTML='<b>Новая запись на курс</b>';
+ [['Имя',n],['Связь',mail?c:'@'+tg],['Тариф',P[p][0]+', '+P[p][1]]].forEach(function(x){var d=document.createElement('div');d.textContent=x[0]+': '+x[1];m.appendChild(d)});
+ $('form').style.display='none';$('sent').className='sent on';$('sH').focus()});
+$('sA').onclick=function(){$('sent').className='sent';$('form').style.display='';$('form').reset();$('fn').focus()}})();
+</script>
+<a class="nazad" href="index.html" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M15.500 9H3M8 3.500 2.500 9 8 14.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Все работы</span></a>
+<script src="lib/nazad.js"></script>
+</body>
+</html>

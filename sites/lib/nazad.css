@@ -1,0 +1,14 @@
+/* Возврат к списку работ: полоса сверху и круглая кнопка, когда полоса уехала вверх */
+.nazad-top{position:relative;z-index:30;display:flex;align-items:center;gap:9px;height:40px;padding:0 20px;box-sizing:border-box;background:#14171c;color:#fff;font-size:15px;font-weight:600;line-height:1;letter-spacing:0;text-transform:none;text-decoration:none}
+.nazad-top:hover{text-decoration:underline;text-underline-offset:4px;color:#fff}
+.nazad-top:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.nazad-top svg,.nazad svg{flex:none;width:18px;height:18px}
+.nazad{position:fixed;left:16px;bottom:16px;z-index:55;display:flex;align-items:center;justify-content:center;height:44px;min-width:44px;box-sizing:border-box;border:1px solid rgba(255,255,255,.45);border-radius:22px;background:#14171c;color:#fff;font-size:15px;font-weight:600;line-height:1;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap}
+.nazad[hidden]{display:none}
+.nazad span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.nazad:hover{background:#fff;color:#14171c;border-color:#14171c}
+.nazad:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #14171c}
+.nazad.full{padding:0 18px 0 14px}
+.nazad.full span{position:static;width:auto;height:auto;clip-path:none;margin-left:9px}
+@media(min-width:761px){.nazad:hover{padding:0 18px 0 14px}.nazad:hover span{position:static;width:auto;height:auto;clip-path:none;margin-left:9px}}
+@media print{.nazad,.nazad-top{display:none}}

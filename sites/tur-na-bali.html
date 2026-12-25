@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>12 дней на Бали: авторский тур, маршрут с высоты дрона</title>
+<meta name="description" content="Концепция страницы авторского тура: настоящий рельеф Бали, перелёт по шести точкам маршрута, честная сумма отпуска и заявка в Telegram.">
+<meta property="og:type" content="website"><meta property="og:title" content="12 дней на Бали. Пролетите маршрут сейчас"><meta property="og:description" content="Концепция страницы тура: рельеф острова, шесть точек, сумма отпуска, заявка."><meta property="og:image" content="img/tur-na-bali.jpg">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="lib/nazad.css">
+<style>
+@font-face{font-family:Tenor;src:url(lib/fonts/tenor-sans-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:Tenor;src:url(lib/fonts/tenor-sans-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:Golos;src:url(lib/fonts/golos-text-cyrillic-wght-normal.woff2) format("woff2");font-weight:400 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:Golos;src:url(lib/fonts/golos-text-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+:root{--ink:#0d2b30;--mut:#4d676a;--pap:#f3f7f3;--pap2:#e2ebe6;--line:#c6d5cf;--lime:#dcf763;--teal:#077a75;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.55 Golos,system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--pap)}
+h1,h2,h3{font-family:Tenor,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}.dark :focus-visible{outline-color:var(--lime)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:27px;border:0;background:var(--lime);color:var(--ink);font-weight:600;font-size:17px;text-decoration:none;transition:background-color .2s}
+.btn:hover{background:#eaff86}.btn.line{background:none;box-shadow:inset 0 0 0 1.5px currentColor;color:inherit}.btn.line:hover{background:rgba(255,255,255,.16)}
+.btn svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* Полёт */
+.tour{position:relative;color:#fff;background:#0b3036}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0b3036 url(img/tur-na-bali-fon.jpg) center/cover}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s}#gl.on{opacity:1}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(4,26,32,.72),rgba(4,26,32,.38) 34%,rgba(4,26,32,0) 60%),linear-gradient(0deg,rgba(4,26,32,.45),transparent 26%),linear-gradient(180deg,rgba(4,26,32,.62),transparent 19%)}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.bar{position:absolute;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;gap:30px;padding:22px 40px}
+.logo{font:400 27px/1 Tenor,serif;letter-spacing:.04em;text-decoration:none;display:flex;align-items:center;min-height:44px}
+.bar .note{font-size:15px;opacity:.9}.bar nav{margin-left:auto;display:flex;gap:4px}.bar nav a{text-decoration:none;padding:10px 14px;font-size:16px}.bar nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.hud{position:absolute;right:40px;bottom:34px;text-align:right;transition:opacity .5s;text-shadow:0 1px 10px rgba(4,26,32,.55)}
+.hud b{display:block;font:400 25px/1.1 Tenor,serif}.hud span{display:block;font-size:15px;font-variant-numeric:tabular-nums;margin-top:6px}
+.frame{position:absolute;inset:104px 40px 34px 40%;pointer-events:none;transition:opacity .6s}
+.frame i{position:absolute;width:26px;height:26px;border:1.5px solid rgba(255,255,255,.85)}.frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}.frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}
+.hero .off{opacity:0}
+.pins{position:absolute;inset:0;pointer-events:none}.pins button{position:absolute;left:0;top:0;pointer-events:auto;background:none;border:0;color:#fff;font-size:16px;font-weight:500;padding:12px 10px;min-height:44px;white-space:nowrap;text-shadow:0 1px 8px rgba(3,24,30,.9),0 0 2px rgba(3,24,30,.8);transition:opacity .3s}
+.pins button::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(10,43,48,.55);margin-right:9px;vertical-align:1px}.pins button:hover{text-decoration:underline;text-underline-offset:5px}
+.flow{position:relative;z-index:3;margin-top:-100vh;margin-top:-100svh;pointer-events:none}.flow a,.flow button{pointer-events:auto}
+.first{min-height:100vh;min-height:100svh;padding:120px 40px 40px;display:flex;flex-direction:column;justify-content:flex-end}
+.first h1{font-size:clamp(46px,6.300vw,104px);line-height:.98;max-width:9.5em}
+.first p{margin-top:24px;font-size:20px;max-width:27em}.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stop{min-height:165vh;min-height:165svh;padding:0 40px;display:flex;align-items:center}
+.card{width:min(470px,100%);scroll-margin-top:28vh}
+.card h2{font-size:clamp(38px,4vw,62px)}.card .when{font-size:17px;margin-bottom:12px;color:var(--lime);font-weight:500}
+.card ul{margin:22px 0 28px;display:grid;gap:12px;font-size:18px;line-height:1.45}.card li{padding-left:26px;position:relative}.card li::before{content:"";position:absolute;left:0;top:.68em;width:14px;height:1.5px;background:var(--lime)}
+.stop.last{min-height:120vh;min-height:120svh}
+.done svg{display:none}
+
+/* Дальше */
+section{scroll-margin-top:12px}.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.sum{padding:120px 0 110px}.sum .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:80px;align-items:start}
+h2.big{font-size:clamp(38px,4.500vw,66px)}.lead{margin-top:22px;font-size:19px;max-width:30em;color:var(--mut)}
+.inc{margin-top:34px;display:grid;gap:9px}.inc li{padding-left:30px;position:relative}.inc li::before{content:"";position:absolute;left:3px;top:.42em;width:13px;height:6px;border:solid var(--teal);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.calc{background:var(--ink);color:#fff;border-radius:28px;padding:38px 40px 36px}
+.total{font:400 clamp(54px,6.500vw,92px)/1 Tenor,serif;white-space:nowrap}.total+p{margin-top:10px;color:#c3d6d3}
+.stack{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:28px 0 14px;gap:2px}.stack i{display:block;transition:flex-grow .35s}
+.rows{display:grid;gap:4px}.r{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;min-height:44px}.r::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}.r b{font-weight:600;font-variant-numeric:tabular-nums;font-size:18px}
+.r input[type=range]{grid-column:2/4}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:none;margin:-6px 0 4px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:rgba(255,255,255,.42)}input[type=range]::-moz-range-track{height:3px;background:rgba(255,255,255,.42)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;margin-top:-10.500px;background:var(--c)}input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--c)}
+.tick{display:flex;gap:14px;align-items:center;min-height:48px;margin-top:12px;cursor:pointer}.tick input{width:24px;height:24px;accent-color:var(--lime);margin:0;flex:none}
+.dates{background:var(--pap2);padding:110px 0}.dl{margin-top:44px;border-top:1px solid #a9bfb8}
+.d{width:100%;display:grid;grid-template-columns:1.3fr 1fr auto;gap:30px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid #a9bfb8;padding:24px 0}
+.d strong{font:400 clamp(26px,3vw,40px)/1.1 Tenor,serif}.seats{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.seats i{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--teal)}.seats i.x{background:var(--teal)}.seats span{margin-left:8px;color:var(--mut)}
+.d em{font-style:normal;font-weight:600;padding:13px 24px;border-radius:25px;box-shadow:inset 0 0 0 1.5px var(--ink);min-width:148px;text-align:center}.d:hover em,.d[aria-pressed=true] em{background:var(--ink);color:#fff}
+.fine{font-size:15px;color:var(--mut);margin-top:18px}
+.who{padding:120px 0}.who .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.who .slot{aspect-ratio:4/5;max-height:620px;width:100%;border-radius:28px;background:linear-gradient(0deg,rgba(4,26,32,.75),transparent 40%),url(img/tur-na-bali-more.jpg) center/cover;display:flex;align-items:flex-end;padding:28px;font-size:17px;color:#fff}
+.rev{margin-top:44px;border-top:1px solid var(--line)}.rev li{border-bottom:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:1fr auto;gap:6px 20px}.rev b{font-weight:600}.rev a{color:var(--teal);font-weight:500;min-height:28px}.rev p{grid-column:1/3;color:var(--mut)}
+.faq{margin-top:44px}.faq h3{font-size:28px;margin-bottom:8px}details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:17px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px}summary::-webkit-details-marker{display:none}summary::after{content:"+";font:400 26px/1 Tenor,serif;color:var(--teal)}details[open] summary::after{content:"−"}details p{padding:0 40px 20px 0;color:var(--mut)}
+.go{background:#0b3036;color:#fff;padding:110px 0 130px}.go .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:start}
+.go .lead{color:#c3d6d3}.shots{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}.shot{width:132px;text-decoration:none;font-size:15px}.shot img{width:100%;display:block;border-radius:12px;margin-bottom:8px}.shot:hover span{text-decoration:underline;text-underline-offset:4px}.shot span{display:block}
+form{display:grid;gap:22px;margin-top:34px;max-width:520px}fieldset{border:0;margin:0;padding:0;min-width:0}legend,.lb{padding:0;margin-bottom:10px;display:block;font-weight:500}
+.op{display:flex;flex-wrap:wrap;gap:8px}.op label{position:relative}.op input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.op span{display:flex;align-items:center;min-height:48px;padding:0 18px;border-radius:24px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}.op :checked+span{background:#fff;color:var(--ink);box-shadow:none}.op :focus-visible+span{outline:3px solid var(--lime);outline-offset:3px}
+.tx{width:100%;min-height:54px;border-radius:14px;border:0;background:#fff;color:var(--ink);padding:0 18px}.tx::placeholder{color:#5c7376}
+.err{color:#ffd2b8;font-size:15px;margin-top:8px}.err:empty{display:none}
+.phone{background:#d3e3dd;color:var(--ink);border-radius:28px;padding:22px 22px 28px;min-height:430px;display:flex;flex-direction:column}
+.phone header{display:flex;gap:12px;align-items:center;font-weight:600}.phone header i{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font:400 19px Tenor,serif}.phone header small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.bub{background:#fff;border-radius:4px 20px 20px 20px;padding:18px 20px;margin-top:18px;max-width:420px}.bub dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:10px}.bub dt{color:var(--mut)}.bub dd{font-weight:500;overflow-wrap:anywhere}.phone .fine{margin-top:auto;padding-top:20px}
+.kb{display:flex;gap:6px;margin-top:8px;max-width:420px}.kb span{flex:1;text-align:center;background:rgba(13,43,48,.14);border-radius:12px;padding:11px 6px;font-size:15px;font-weight:500}
+footer{background:#082529;color:#c3d6d3;padding:34px 0 40px;font-size:15px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+@media(max-width:860px){
+ body{font-size:16px}.wrap{padding:0 20px}.bar{padding:14px 20px}.bar .note{display:none}.bar nav a:not(:last-child){display:none}.bar nav a{padding:10px 0}
+ .stage{background:#1d6d7e}
+ .shade{background:linear-gradient(0deg,rgba(4,26,32,.86),rgba(4,26,32,.6) 34%,rgba(4,26,32,0) 66%),linear-gradient(180deg,rgba(4,26,32,.45),transparent 18%)}
+ .first{padding:90px 20px 26px}.first h1{font-size:clamp(42px,12.500vw,60px)}.first p{font-size:17px;margin-top:16px}.acts{margin-top:22px}.acts .btn{flex:1 1 100%}
+ .card{scroll-margin-top:50vh}.stop{padding:0 20px;align-items:flex-end;min-height:175svh;padding-bottom:12svh}.stop:nth-child(2){padding-top:0}.card ul{font-size:16px;gap:9px;margin:16px 0 20px}.card h2{font-size:38px}.card .btn{width:100%}
+ .hud{right:20px;left:20px;bottom:auto;top:74px;text-align:left}.hud b{font-size:20px}.hud span{margin-top:3px;font-size:14px}.frame{display:none}.pins button{font-size:14px;padding:12px 6px}
+ .sum,.who{padding:76px 0}.dates{padding:72px 0}.go{padding:76px 0 90px}.sum .wrap,.who .wrap,.go .wrap{grid-template-columns:1fr;gap:44px}
+ .calc{padding:26px 22px;border-radius:22px;margin:0 -4px}.d{grid-template-columns:1fr auto;gap:12px 16px}.d .seats{grid-column:1/3;order:3}.d em{min-width:0;padding:11px 18px}
+ .card ul{padding-right:46px}.nazad{left:auto;right:16px}
+ .who .slot{aspect-ratio:4/3}.shot{width:calc(33.300% - 10px)}.phone{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#gl{transition:none}}
+</style>
+</head>
+<body>
+<a class="nazad-top" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Все работы</span></a>
+<main>
+<div class="tour dark" id="tour">
+ <div class="stage hero" id="stage">
+  <canvas id="gl" aria-label="Объёмная карта Бали: рельеф острова и линия маршрута тура" role="img"></canvas>
+  <div class="shade"></div>
+  <div class="pins" id="pins"></div>
+  <div class="frame off" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="bar"><a class="logo" href="#tour">12 ДНЕЙ</a><span class="note">Концепция страницы тура</span><nav aria-label="Разделы"><a href="#cena">Цена</a><a href="#daty">Даты</a><a href="#kto">Кто ведёт</a><a href="#zayavka">Оставить заявку</a></nav></div>
+  <div class="hud off" id="hud"><b></b><span></span></div>
+  <div class="flash" id="flash"></div>
+ </div>
+ <div class="flow" id="flow">
+  <header class="first"><h1>Весь Бали за&nbsp;12&nbsp;дней</h1><p>Авторский контент-тур: до&nbsp;9 человек, личные видео с&nbsp;дрона для&nbsp;каждого. 1&nbsp;990&nbsp;€ без&nbsp;перелёта.</p><div class="acts"><a class="btn" href="#s0">Пролететь маршрут</a><a class="btn line" href="#daty">Выбрать дату</a></div></header>
+ </div>
+</div>
+
+<section class="sum" id="cena"><div class="wrap">
+ <div><h2 class="big">Сколько стоит отпуск целиком</h2><p class="lead">Тур 1&nbsp;990&nbsp;€. На&nbsp;месте за&nbsp;программу доплачивать не&nbsp;нужно. Остальное зависит от&nbsp;вас: подвигайте и&nbsp;увидите свою сумму.</p>
+ <ul class="inc"><li>Отели 4–5★ и виллы, завтраки</li><li>Все переезды и переправы</li><li>Входные билеты, донейшн в храмах</li><li>Депозиты бич-клубов</li><li>Видео с дрона и фотосессия в подарок</li></ul></div>
+ <div class="calc dark"><p class="total" id="total" aria-live="polite">3 990 €</p><p id="per">на человека, это 333 € в день</p><div class="stack" id="stack" aria-hidden="true"><i style="background:#dcf763"></i><i style="background:#5fd6cb"></i><i style="background:#ffb98a"></i><i style="background:#a9c4f5"></i></div>
+ <div class="rows"><div class="r" style="--c:#dcf763"><span>Тур</span><b id="v0">1 990 €</b></div>
+ <label class="r" style="--c:#5fd6cb"><span>Перелёт</span><b id="v1"></b><input type="range" id="i1" min="500" max="1000" step="50" value="1000"></label>
+ <label class="r" style="--c:#ffb98a"><span>Обеды и ужины</span><b id="v2"></b><input type="range" id="i2" min="200" max="500" step="50" value="500"></label>
+ <label class="r" style="--c:#a9c4f5"><span>Сувениры и личное</span><b id="v3"></b><input type="range" id="i3" min="0" max="500" step="50" value="500"></label></div>
+ <label class="tick"><input type="checkbox" id="solo">Отдельный номер, +390&nbsp;€</label></div>
+</div></section>
+
+<section class="dates" id="daty"><div class="wrap"><h2 class="big">Ближайшие группы</h2><div class="dl" id="dl"></div><p class="fine">Даты и число мест придуманы для примера. Закрашенный кружок значит, что место занято.</p></div></section>
+
+<section class="who" id="kto"><div class="wrap">
+ <div><div class="slot">Здесь живое фото ведущих в туре</div></div>
+ <div><h2 class="big">Едем с вами все 12&nbsp;дней</h2><p class="lead">Здесь короткий рассказ о ведущих: кто они, сколько живут на острове и почему едут с группой сами.</p>
+ <ul class="rev" id="rev"></ul>
+ <div class="faq"><h3>Частые вопросы</h3>
+ <details><summary>Еду одна или один. С кем поселят?</summary><p>Соседа подбираем из группы. Если пара не нашлась, доплату за одноместный номер платит организатор.</p></details>
+ <details><summary>Сколько человек в группе?</summary><p>Не больше девяти. Если желающих больше, открываем вторую дату.</p></details>
+ <details><summary>Где ночуем на Нуса-Пениде?</summary><p>На самом острове, поэтому Келингкинг и восточные пляжи смотрим до основного потока туристов.</p></details></div></div>
+</div></section>
+
+<section class="go dark" id="zayavka"><div class="wrap">
+ <div><h2 class="big">Займите место в&nbsp;группе</h2><p class="lead" id="lt">Выберите дату и оставьте Telegram. Менеджер сразу увидит, что вам понравилось на маршруте.</p><div class="shots" id="shots"></div>
+ <form id="form" novalidate><fieldset><legend>Когда удобно</legend><div class="op" id="fd"></div></fieldset>
+ <fieldset><legend>Кто едет</legend><div class="op"><label><input type="radio" name="w" value="один человек, подобрать соседа" checked><span>Еду без компании</span></label><label><input type="radio" name="w" value="двое"><span>Вдвоём</span></label><label><input type="radio" name="w" value="компания, 3 и больше"><span>Компанией</span></label></div></fieldset>
+ <div><label class="lb" for="tg">Telegram или WhatsApp</label><input class="tx" id="tg" autocomplete="off" placeholder="@username или номер"><p class="err" id="err" role="alert"></p></div>
+ <button class="btn" type="submit">Отправить заявку</button></form></div>
+ <div class="phone" aria-live="polite"><header><i>12</i><span>Заявки на тур<small>так это увидит менеджер в Telegram</small></span></header><div id="bub"></div><p class="fine">Это пример: заявка никуда не уходит. На готовом сайте она придёт в ваш чат за пару секунд.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Концепция страницы тура. Название, цены, даты и условия приведены для примера.</span><span>Рельеф: Terrain Tiles, Mapzen</span></div></footer>
+<a class="nazad" href="index.html" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg><span>Все работы</span></a>
+<script src="lib/nazad.js"></script>
+<script>
+// Точки маршрута: программа для примера
+const STOPS=[
+ {n:'Убуд',when:'Раннее утро, туман над террасами',co:[115.263,-8.507],li:['Баня в джунглях, саундхилинг и фаер-шоу','Очищение Мелукат в священных источниках','Рисовые террасы Тегаллаланг']},
+ {n:'Нуса-Пенида',when:'Полдень, самая прозрачная вода',co:[115.475,-8.751],li:['Келингкинг, утёс в форме динозавра','Снорклинг с четырёхметровыми мантами','Ночёвка на острове, поэтому на пляжах вы раньше толпы']},
+ {n:'Юг и Улувату',when:'Закат над океаном',co:[115.085,-8.829],li:['Пляж Меласти и бич-клуб на обрыве','Храм Улувату и танец Кечак','Ужин с видом на закат']},
+ {n:'Север и Ловина',when:'Рассвет, выходим в море',co:[115.026,-8.158],li:['Дельфины в открытом море','Ночное купание в светящемся планктоне','Водопад Секумпул и храм на озере Бератан']},
+ {n:'Вулкан Иджен',when:'Глубокая ночь, остров Ява',co:[114.242,-8.058],li:['Ночной подъём на вулкан','Самое большое кислотное озеро в мире','Спуск в кратер, где добывают серу']},
+ {n:'Кута',when:'Последний вечер',co:[115.168,-8.72],li:['Урок сёрфинга с разбором на видео','Прощальный ужин всей группой','Трансфер в аэропорт']}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],rub=n=>n.toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0€';
+const cam='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>';
+$('#flow').insertAdjacentHTML('beforeend',STOPS.map((s,i)=>`<article class="stop"><div class="card" id="s${i}"><p class="when">${s.when}</p><h2>${s.n}</h2><ul>${s.li.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn line" type="button" data-shot="${i}">${cam}<span>Снять кадр с дрона</span></button></div></article>`).join('')+'<article class="stop last" id="s6"><div class="card"><h2>12 дней, три острова</h2><ul><li>Каждый день снимаем вас с дрона</li><li>Видео остаётся у вас</li></ul><a class="btn" href="#cena">Посчитать отпуск</a></div></article>');
+// Сумма
+function calc(){const v=[1990+($('#solo').checked?390:0),+$('#i1').value,+$('#i2').value,+$('#i3').value],t=v.reduce((a,b)=>a+b);v.forEach((x,i)=>{$('#v'+i).textContent=rub(x);$('#stack').children[i].style.flexGrow=x});$('#total').textContent=rub(t);$('#per').textContent='на человека, это '+rub(Math.round(t/12))+' в день';return t}
+$$('.calc input').forEach(e=>e.addEventListener('input',calc));calc();
+// Даты
+const DATES=[['14–25 февраля',5],['14–25 марта',2],['11–22 апреля',0]];let pick=0;
+$('#dl').innerHTML=DATES.map(([d,b],i)=>`<button type="button" class="d" data-d="${i}" aria-pressed="false"><strong>${d}</strong><span class="seats">${Array.from({length:9},(_,k)=>`<i class="${k<b?'x':''}"></i>`).join('')}<span>свободно ${9-b}</span></span><em>Выбрать</em></button>`).join('');
+$('#fd').innerHTML=DATES.map(([d],i)=>`<label><input type="radio" name="d" value="${i}" ${i?'':'checked'}><span>${d}</span></label>`).join('');
+$('#dl').addEventListener('click',e=>{const b=e.target.closest('.d');if(!b)return;$$('.d').forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);x.querySelector('em').textContent=on?'Выбрано':'Выбрать'});$$('[name=d]')[b.dataset.d].checked=true;bubble();setTimeout(()=>$('#zayavka').scrollIntoView(),260)});
+$('#rev').innerHTML=['Первый гость','Второй гость','Третий гость','Четвёртый гость'].map(n=>`<li><b>${n}</b><span>@профиль</span><p>Здесь отзыв, а рядом ссылка на профиль именно этого гостя</p></li>`).join('');
+// Заявка
+const shots=new Map();let sent=false;
+function bubble(){const f=$('#form'),tg=$('#tg').value.trim(),fav=[...shots.keys()].map(i=>STOPS[i].n).join(', ');$('#bub').innerHTML=`<div class="bub"><b>${sent?'Новая заявка':'Черновик заявки'}: Бали, 12 дней</b><dl><dt>Дата</dt><dd>${DATES[+f.d.value][0]}</dd><dt>Едет</dt><dd>${f.w.value}</dd><dt>Понравилось</dt><dd>${fav||'кадры ещё не сняты'}</dd><dt>Бюджет</dt><dd>${rub(calc())}</dd><dt>Связь</dt><dd id="who"></dd></dl></div>${sent?'<div class="kb"><span>Написать</span><span>Взять в работу</span></div>':''}`;$('#who').textContent=tg||'не указана'}
+$('#form').addEventListener('input',()=>{sent=false;$('#err').textContent='';bubble()});
+$('#form').addEventListener('submit',e=>{e.preventDefault();const v=$('#tg').value.trim();if(!/^(@?[a-z][\w]{4,}|\+?[\d\s()-]{9,})$/i.test(v)){$('#err').textContent='Напишите @username латиницей или номер телефона';$('#tg').focus();return}sent=true;bubble();$('.phone').scrollIntoView({block:'center'})});
+$$('.calc input').forEach(e=>e.addEventListener('input',bubble));bubble();
+</script>
+<script src="lib/three.iife.min.js"></script>
+<script src="lib/bali-relief.js"></script>
+<script>
+(async()=>{
+const R=window.RELIEF,T=window.THREE;if(!R||!T)return;
+const mob=matchMedia('(max-width:860px)'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const stage=$('#stage'),cv=$('#gl');let rn;
+try{rn=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){return}
+const load=src=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=src});
+const [ci,ni,hi]=await Promise.all([load(R.color),load(R.normal),load(R.height)]);
+const KX=11.01,KZ=11.06,CX=114.87,CZ=-8.43,EX=.00024;           // 1 единица = 10 км, высота усилена в 2,4 раза
+const X=l=>(l-CX)*KX,Z=a=>-(a-CZ)*KZ;
+const c=document.createElement('canvas');c.width=R.w;c.height=R.h;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(hi,0,0);
+const px=g.getImageData(0,0,R.w,R.h).data,H=(i,j)=>{i=Math.max(0,Math.min(R.w-1,i));j=Math.max(0,Math.min(R.h-1,j));const k=(j*R.w+i)*4;return(px[k]*256+px[k+1])/65535*R.max};
+const hAt=(lo,la)=>{const u=(lo-R.lon0)/(R.lon1-R.lon0)*(R.w-1),v=(la-R.lat0)/(R.lat1-R.lat0)*(R.h-1),i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j;return(H(i,j)*(1-a)+H(i+1,j)*a)*(1-b)+(H(i,j+1)*(1-a)+H(i+1,j+1)*a)*b};
+const tex=(im,m)=>{const t=new T.Texture(im);t.anisotropy=m?8:4;t.needsUpdate=true;return t};
+const U={map:{value:tex(ci,1)},nm:{value:tex(ni)},sun:{value:new T.Vector3},sunC:{value:new T.Color},amb:{value:new T.Color},fog:{value:new T.Color},zen:{value:new T.Color},deep:{value:new T.Color},shal:{value:new T.Color},night:{value:0},den:{value:0},time:{value:0},plank:{value:0},open:{value:0},cam:{value:new T.Vector3}};
+const NOISE=`float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+vec3 sky(vec3 d){float t=pow(clamp(d.y,0.,1.),.42);vec3 s=mix(fog,zen,t);float a=max(dot(d,sun),0.);s+=sunC*(pow(a,18.)*.17+pow(a,220.)*.5)*(1.-night*.8);return s;}`;
+const HEAD='uniform sampler2D map,nm;uniform vec3 sun,sunC,amb,fog,zen,deep,shal,cam;uniform float night,den,time,plank;uniform float open;varying vec2 vU;varying vec3 vW;\n'+NOISE;
+// суша и море одним полотном
+const sx=mob.matches?400:640,sz=Math.round(sx*R.h/R.w),W=X(R.lon1)-X(R.lon0),D=Z(R.lat1)-Z(R.lat0);
+const geo=new T.PlaneGeometry(W,D,sx,sz);geo.rotateX(-Math.PI/2);geo.translate((X(R.lon0)+X(R.lon1))/2,0,(Z(R.lat0)+Z(R.lat1))/2);
+{const p=geo.attributes.position,u=geo.attributes.uv;for(let i=0;i<p.count;i++){const a=u.getX(i),b=1-u.getY(i),e=Math.min(1,Math.min(a,1-a,b,1-b)*22);p.setY(i,hAt(R.lon0+a*(R.lon1-R.lon0),R.lat0+b*(R.lat1-R.lat0))*EX*e)}}
+const land=new T.ShaderMaterial({uniforms:U,vertexShader:'varying vec2 vU;varying vec3 vW;void main(){vU=uv;vW=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:HEAD+`
+void main(){
+ vec4 n4=texture2D(nm,vU);vec3 V=normalize(cam-vW);float dc=length(cam-vW);
+ vec2 e=min(vU,1.-vU);float ed=1.-smoothstep(.0,.045,min(e.x,e.y)+(ns(vW.xz*3.)-.5)*.02);ed=max(ed,open);
+ float sea=max(smoothstep(.07,.15,n4.b),ed);
+ // суша
+ vec3 N;N.x=n4.r*2.-1.;N.z=-(n4.g*2.-1.);N.y=sqrt(max(.05,1.-N.x*N.x-N.z*N.z));
+ float near=exp(-dc*.28);
+ float a=ns(vW.xz*46.),b=ns(vW.xz*130.),c2=ns(vW.xz*46.+vec2(.6,.0)),d2=ns(vW.xz*46.+vec2(0,.6));
+ N=normalize(N+vec3(a-c2,0.,a-d2)*near*.5);
+ vec3 al=texture2D(map,vU).rgb;al*=1.+((a-.5)*.34+(b-.5)*.36)*near;
+ float hm=vW.y/.00024;                                         // террасы: линии высот вблизи
+ float ln=abs(fract(hm/32.)-.5)*2.;float fw=fwidth(hm/32.);float ter=smoothstep(1.-fw*2.6,1.,ln)*smoothstep(.7,.12,fw)*step(60.,hm)*smoothstep(900.,500.,hm);
+ al=mix(al,al*1.28+.03,ter*.55);
+ float L=max(dot(N,sun),0.);float rim=pow(1.-max(dot(N,V),0.),3.);
+ vec3 col=al*(sunC*L*1.18+amb*(.62+.38*N.y))+sunC*rim*.06*(1.-night);
+ // море
+ float s=max(clamp((n4.b-.157)/.843,0.,1.),ed),km=s*s*9.;
+ float w1=ns(vW.xz*26.+time*.25),w2=ns(vW.xz*71.-time*.5);
+ vec3 SN=normalize(vec3((w1-.5)*.16+(w2-.5)*.12,1.,(ns(vW.zx*31.-time*.3)-.5)*.2));
+ vec3 wc=mix(shal,deep,smoothstep(.02,.62,s+(w1-.5)*.06));
+ float fr=pow(1.-max(dot(SN,V),0.),4.);wc=mix(wc,sky(normalize(vec3(reflect(-V,SN).x,abs(reflect(-V,SN).y)+.02,reflect(-V,SN).z))),clamp(fr*.75,0.,.72));
+ float sp=pow(max(dot(reflect(-sun,SN),V),0.),70.);wc+=sunC*sp*(.55+.5*w2)*(1.-night*.5);
+ float fo=smoothstep(.55,1.,sin(km*7.-time*.7+w1*5.))*smoothstep(1.1,.05,km)*.5+smoothstep(.13,.0,km)*.75;fo*=.55+.6*w2;
+ wc=mix(wc,mix(vec3(1.),amb*1.4,night),fo*.8*near2(dc));
+ float pl=plank*exp(-pow(length((vW.xz-vec2(2.2,-3.35))/vec2(3.,1.)),2.));float gr=pow(ns(vW.xz*210.+time*.5)*ns(vW.zx*150.-time*.4)*1.7,3.)*(.35+w1*1.5)+smoothstep(.55,1.,ns(vW.xz*9.+time*.12))*.22+fo*1.3;
+ wc+=vec3(.12,.75,.95)*gr*pl;
+ col=mix(col,wc,sea);
+ float f=1.-exp(-pow(dc*den,1.7));vec3 sk=sky(normalize(vec3(-V.x,max(-V.y,0.)*.3+.015,-V.z)));
+
+ col=col*(1.+col*.12)/(1.+col*.33);gl_FragColor=vec4(mix(col,sk,clamp(f,0.,1.)),1.);
+}`.replace('near2(dc)','exp(-dc*.07)')});
+const world=new T.Mesh(geo,land),sc=new T.Scene;sc.add(world);
+const far=land.clone();far.uniforms={...U,open:{value:1}};const ocean=new T.Mesh(new T.RingGeometry(3,85,72,24),far);ocean.geometry.rotateX(-Math.PI/2);ocean.geometry.translate(0,-.02,0);far.polygonOffset=true;far.polygonOffsetFactor=2;far.polygonOffsetUnits=2;sc.add(ocean);
+const dome=new T.Mesh(new T.SphereGeometry(90,40,24),new T.ShaderMaterial({uniforms:U,side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 vW;varying vec2 vU;void main(){vU=uv;vW=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:HEAD+`void main(){vec3 d=normalize(vW);vec3 s=sky(vec3(d.x,max(d.y,.0),d.z));vec2 q=vec2(atan(d.x,d.z)*70.,d.y*130.);float r=h2(floor(q));vec2 o=fract(q)-.5;s+=vec3(.9,.95,1.)*step(.985,r)*smoothstep(.16,.0,length(o))*night*smoothstep(.02,.25,d.y)*(.4+.6*fract(r*91.));gl_FragColor=vec4(s,1.);}`}));dome.renderOrder=-1;sc.add(dome);
+// облака у вершин
+const cc=document.createElement('canvas');cc.width=cc.height=128;{const q=cc.getContext('2d');for(let i=0;i<26;i++){const x=64+Math.cos(i*2.4)*i*1.5,y=66+Math.sin(i*2.4)*i*.8,r=16+(i*7)%15,gr=q.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,.16)');gr.addColorStop(1,'rgba(255,255,255,0)');q.fillStyle=gr;q.fillRect(0,0,128,128)}}
+const ct=new T.CanvasTexture(cc),clouds=[];
+[[115.10,-8.33,1.5,.42],[115.40,-8.40,1.3,.46],[115.53,-8.33,1.1,.6],[114.60,-8.28,1.5,.33],[114.75,-8.33,1.2,.36],[115.30,-8.22,1.2,.44],[114.05,-8.13,1.4,.6],[114.33,-8.12,1.1,.5],[115.2,-8.36,1.,.3],[115.36,-8.46,.8,.24],[114.9,-8.30,1.,.36],[115.62,-8.42,1.,.3]].forEach(([lo,la,s,y],i)=>{const m=new T.Sprite(new T.SpriteMaterial({map:ct,transparent:true,depthWrite:false,opacity:.5}));m.scale.set(s*1.5,s*.62,1);m.position.set(X(lo),y,Z(la));m.userData={x:X(lo),k:i*1.7};clouds.push(m);sc.add(m)});
+// огни юга ночью
+{const P=[],q=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(77);const T0=[[115.21,-8.66,.10,900],[115.17,-8.72,.05,420],[115.26,-8.51,.05,260],[115.09,-8.115,.03,150],[115.02,-8.16,.04,120],[115.32,-8.54,.07,260],[114.36,-8.21,.05,260],[114.30,-8.33,.08,200],[115.16,-8.8,.05,160],[115.54,-8.68,.04,50]];T0.forEach(([lo,la,r,n])=>{for(let i=0;i<n;i++){const a=q()*6.283,d=Math.sqrt(-2*Math.log(q()+1e-4))*r*.62,x=lo+Math.cos(a)*d,y=la+Math.sin(a)*d,h=hAt(x,y);if(h>3&&h<700)P.push(X(x),h*EX+.006,Z(y))}});
+const bg=new T.BufferGeometry;bg.setAttribute('position',new T.Float32BufferAttribute(P,3));var lights=new T.Points(bg,new T.PointsMaterial({color:0xffcf87,size:.035,map:ct,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0}));sc.add(lights)}
+// голубой огонь в кратере Иджена
+const fire=new T.Sprite(new T.SpriteMaterial({map:ct,color:0x4aa8ff,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0}));fire.scale.set(.09,.13,1);fire.position.set(X(114.2455),hAt(114.2455,-8.0615)*EX+.03,Z(-8.0615));sc.add(fire);
+// маршрут
+const WAY=[[115.168,-8.745],[115.20,-8.63],[115.263,-8.507],[115.285,-8.43],[115.30,-8.54],[115.35,-8.62],[115.45,-8.68],[115.475,-8.745],[115.58,-8.765],[115.53,-8.68],[115.36,-8.70],[115.235,-8.74],[115.17,-8.835],[115.09,-8.825],[115.12,-8.77],[115.13,-8.62],[115.125,-8.38],[115.165,-8.275],[115.18,-8.18],[115.03,-8.16],[114.80,-8.18],[114.55,-8.15],[114.43,-8.17],[114.36,-8.14],[114.26,-8.075],[114.30,-8.15],[114.42,-8.20],[114.62,-8.33],[114.85,-8.42],[115.02,-8.54],[115.12,-8.64],[115.165,-8.715]];
+const lift=(lo,la)=>hAt(lo,la)*EX+.035;
+const flat=new T.CatmullRomCurve3(WAY.map(p=>new T.Vector3(p[0],0,p[1])),false,'centripetal'),pts=flat.getSpacedPoints(620).map(p=>{let m=0;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)m=Math.max(m,lift(p.x+a*.004,p.z+b*.004));return new T.Vector3(X(p.x),m,Z(p.z))});
+for(let k=0;k<3;k++)for(let i=1;i<pts.length-1;i++)pts[i].y=Math.max(pts[i].y,(pts[i-1].y+pts[i+1].y)/2);
+const line=new T.CatmullRomCurve3(pts),LU={p:{value:0},w:{value:1},far:{value:1}};
+const tube=new T.Mesh(new T.TubeGeometry(line,1600,.012,5),new T.ShaderMaterial({uniforms:LU,transparent:true,vertexShader:'uniform float w;varying float t;void main(){t=uv.x;vec3 q=position+normal*.012*(w-1.);gl_Position=projectionMatrix*modelViewMatrix*vec4(q,1.);}',fragmentShader:'uniform float p,far;varying float t;void main(){float on=step(t,p);if(on<.5&&fract(t*150.)>.5)discard;float tail=mix(smoothstep(.16,.03,p-t)*.9+.1,1.,far);gl_FragColor=vec4(mix(vec3(1.),vec3(.863,.969,.388),on),mix(.5+.2*far,tail,on));}'}));sc.add(tube);
+const drone=new T.Mesh(new T.SphereGeometry(.04,18,14),new T.MeshBasicMaterial({color:0xdcf763}));sc.add(drone);
+const near=(lo,la,from)=>{let b=0,m=1e9;pts.forEach((p,i)=>{if(i/620<from)return;const d=(p.x-X(lo))**2+(p.z-Z(la))**2;if(d<m){m=d;b=i}});return b/620};
+let f=0;const AT=STOPS.map((s,i)=>f=near(...(i===1?[115.5,-8.755]:s.co),i===5?.8:f));
+const pins=STOPS.map((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s.n;b.onclick=()=>$('#s'+i).scrollIntoView();$('#pins').append(b);return{b,v:new T.Vector3(X(s.co[0]),hAt(...s.co)*EX+.05,Z(s.co[1]))}});
+// настроение света: туман, зенит, солнце(азимут,высота), цвет солнца, рассеянный, глубина, мелководье, ночь, плотность, планктон
+const M=(fog,zen,az,el,sun,sk,amb,deep,shal,night,den,plank=0)=>({fog:new T.Color(fog),zen:new T.Color(zen),dir:new T.Vector3(Math.sin(az*Math.PI/180)*Math.cos(el*Math.PI/180),Math.sin(el*Math.PI/180),-Math.cos(az*Math.PI/180)*Math.cos(el*Math.PI/180)),sunC:new T.Color(sun).multiplyScalar(sk),amb:new T.Color(amb),deep:new T.Color(deep),shal:new T.Color(shal),night,den,plank});
+[T.ColorManagement].forEach(m=>m.enabled=false);
+const MOOD={
+ top:M('#a9dfe0','#2e8fa6',118,42,'#fff3d6',1.16,'#7fa9ab','#0a6377','#35c5bd',0,.028),
+ 0:M('#f2dcc0','#8fb9c4',86,17,'#ffd9a0',1.35,'#7d9aa0','#3b8d97','#8fd6c6',0,.085),
+ 1:M('#b8ecf2','#1f86c0',150,62,'#fffaf0',1.18,'#88b2b8','#0670a0','#39d8cf',0,.045),
+ 2:M('#ff9e62','#5a4f8c',262,9,'#ffb164',1.75,'#8c6f86','#3a4a78','#c98a86',0,.075),
+ 3:M('#f7a99a','#31477d',82,7,'#ffae93',1.35,'#64729c','#173a66','#3f93a6',.42,.075,1),
+ 4:M('#16324f','#050d20',200,48,'#9fc0ff',.66,'#2c4666','#04131f','#0f4a5a',1,.16),
+ 5:M('#ffd394','#5f9fc0',268,20,'#ffd18a',1.5,'#90999c','#1c7f97','#66cfc0',0,.075),
+ end:M('#a9dfe0','#2e8fa6',118,42,'#fff3d6',1.16,'#7fa9ab','#0a6377','#35c5bd',0,.028)};
+const mood=M('#000','#000',0,0,'#000',1,'#000','#000','#000',0,0);
+// камера: цель, расстояние, азимут (0 = смотрим с юга), наклон
+const wide=()=>mob.matches;
+const POSE=[{t:[115.17,-8.50],d:17.6,a:6,e:42,m:'top',md:36,mt:[115.12,-8.62]},{t:[115.29,-8.42],d:4.1,a:-6,e:21,m:0},{t:[115.545,-8.74],d:2.7,a:-52,e:27,m:1},{t:[115.12,-8.80],d:2.5,a:96,e:13,m:2},{t:[115.08,-8.21],d:3.1,a:200,e:18,m:3},{t:[114.243,-8.060],d:.86,a:52,e:52,m:4},{t:[115.20,-8.62],d:3.3,a:-38,e:17,m:5},{t:[115.15,-8.50],d:18,a:-8,e:43,m:'end',md:36,mt:[115.12,-8.62]}];
+const cm=new T.PerspectiveCamera(38,1,.05,200),tgt=new T.Vector3,ease=x=>x*x*x*(x*(6*x-15)+10),mix=(a,b,k)=>a+(b-a)*k;
+function pose(p){const i=Math.min(6,Math.floor(p)),k=ease(Math.max(0,Math.min(1,(p-i-.16)/.68))),A=POSE[i],B=POSE[i+1],q=P=>wide()&&P.md?{t:P.mt,d:P.md}:{t:P.t,d:P.d*(wide()?1.45:1)},a=q(A),b=q(B);
+ let da=((B.a-A.a+540)%360)-180;const lo=mix(a.t[0],b.t[0],k),la=mix(a.t[1],b.t[1],k),hop=i>0&&i<6?Math.sin(k*Math.PI)*Math.hypot(a.t[0]-b.t[0],a.t[1]-b.t[1])*5.200:0;
+ const d=mix(a.d,b.d,k)+hop,az=(A.a+da*k)*Math.PI/180,el=(mix(A.e,B.e,k)+(i>0&&i<6?Math.sin(k*Math.PI)*9:0))*Math.PI/180;
+ tgt.set(X(lo),mix(hAt(...a.t),hAt(...b.t),k)*EX*.8,Z(la));cm.position.set(tgt.x+d*Math.sin(az)*Math.cos(el),tgt.y+d*Math.sin(el),tgt.z+d*Math.cos(az)*Math.cos(el));
+ const gx=(cm.position.x-X(R.lon0))/W,gz=(cm.position.z-Z(R.lat0))/D;if(gx>0&&gx<1&&gz>0&&gz<1)cm.position.y=Math.max(cm.position.y,hAt(R.lon0+gx*(R.lon1-R.lon0),R.lat0+gz*(R.lat1-R.lat0))*EX+.22);
+ cm.lookAt(tgt);
+ const m=MOOD[A.m],n=MOOD[B.m];for(const c of['fog','zen','sunC','amb','deep','shal'])mood[c].copy(m[c]).lerp(n[c],k);mood.dir.copy(m.dir).lerp(n.dir,k).normalize();mood.night=mix(m.night,n.night,k);mood.den=mix(m.den*A.d/a.d,n.den*B.d/b.d,k)/(1+hop*.9);mood.plank=mix(m.plank,n.plank,k);
+ const at=[0,...AT,1];return mix(at[i],at[i+1],k)}
+function apply(p,t){const r=pose(p);U.fog.value.copy(mood.fog);U.zen.value.copy(mood.zen);U.sunC.value.copy(mood.sunC);U.amb.value.copy(mood.amb);U.deep.value.copy(mood.deep);U.shal.value.copy(mood.shal);U.sun.value.copy(mood.dir);U.night.value=mood.night;U.den.value=mood.den;U.plank.value=mood.plank;U.time.value=t;U.cam.value.copy(cm.position);
+ const d=cm.position.distanceTo(tgt);LU.p.value=r;LU.far.value=Math.max(0,Math.min(1,(d-6)/6));LU.w.value=Math.max(.35,d*(wide()?.17:.21));line.getPoint(r,drone.position);drone.scale.setScalar(Math.max(.3,d*.2));fire.material.opacity=mood.night>.5?(mood.night-.5)*(1.5+.4*Math.sin(t*7)+.3*Math.sin(t*17)):0;lights.material.opacity=Math.max(0,mood.night*1.1-.1);
+ clouds.forEach(s=>{s.position.x=s.userData.x+Math.sin(t*.035+s.userData.k)*.25;s.material.color.copy(mood.fog).lerp(white,.55*(1-mood.night)).multiplyScalar(1-mood.night*.55);s.material.opacity=(.62-mood.night*.35)*Math.min(1,s.position.distanceTo(cm.position)/2.4)})}
+const white=new T.Color('#fff');
+let vw=0,vh=0,slow=1,ft=0,fc=0;function size(){const r=stage.getBoundingClientRect();vw=r.width;vh=r.height;rn.setPixelRatio(Math.min(devicePixelRatio||1,mob.matches?1.6:1.75)*slow);rn.setSize(vw,vh,false);view()}
+function view(){cm.aspect=vw/vh;cm.fov=wide()?46:38;if(wide())cm.setViewOffset(vw,vh,0,vh*.17,vw,vh);else cm.setViewOffset(vw,vh,-vw*.17,0,vw,vh);cm.updateProjectionMatrix()}
+size();new ResizeObserver(size).observe(stage);
+const arts=[$('.first'),...$$('.stop')];
+function want(){const mid=innerHeight*.5;let last=0;for(let i=0;i<arts.length;i++){const r=arts[i].getBoundingClientRect(),y=i?r.top+r.height*(wide()?.62:.5):r.top+r.height*.5;if(y>mid){if(!i)return 0;return i-1+(mid-last)/(y-last)}last=y}return 7}
+const hud=$('#hud'),deg=(v,a,b)=>Math.abs(v).toFixed(3).replace('.',',')+'° '+(v<0?b:a);let hi0=-1,p=want(),v3=new T.Vector3;
+function ui(){const k=Math.round(p),hero=p<.35||p>6.6;stage.classList.toggle('hero',hero);if(k!==hi0){hi0=k;const s=STOPS[k-1];if(s){hud.children[0].textContent=s.n;hud.children[1].textContent=deg(s.co[1],'с. ш.','ю. ш.')+', '+deg(s.co[0],'в. д.','з. д.')}}
+ pins.forEach(({b,v},i)=>{v3.copy(v).project(cm);const x=(v3.x*.5+.5)*vw,y=(-v3.y*.5+.5)*vh,on=(p<.3||p>6.7)&&!(wide()&&(i===2||i===5))&&x>0&&x<vw-60&&(wide()?y<vh*.56:p>6.7||y>90&&!(x<vw*.44&&y>vh*.40));b.style.opacity=on?1:0;b.style.visibility=on?'visible':'hidden';const L=x>vw-150;b.style.transform=`translate(${x-(L?b.offsetWidth-16:16)}px,${y-22}px)`;b.style.direction=L?'rtl':'ltr'})}
+let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(stage);
+let t0=performance.now(),tm=0;function frame(now){const dt=Math.min(.05,(now-t0)/1000);t0=now;if(!calm)tm+=dt;ft+=dt;if(++fc===40){if(ft/40>.03&&slow>.5){slow*=.75;size()}ft=fc=0}if(vis){const w=want();p=calm?w:p+(w-p)*(1-Math.exp(-dt*5));apply(p,tm);rn.render(sc,cm);ui()}if(!window.__hold)requestAnimationFrame(frame)}
+requestAnimationFrame(t=>{frame(t);cv.classList.add('on')});
+window.__tur={go(v,t=3){window.__hold=1;p=v;apply(v,t);rn.render(sc,cm);ui()},want};
+// кадр с дрона: отдельный рендер в открытку
+function snap(i){const w=720,h=900,o=new T.WebGLRenderTarget(1,1);o.dispose();const sv=[vw,vh,rn.getPixelRatio(),wide];
+ rn.setPixelRatio(1);rn.setSize(w,h,false);cm.clearViewOffset();cm.aspect=w/h;cm.fov=44;cm.updateProjectionMatrix();apply(i+1,tm);rn.render(sc,cm);
+ const k=document.createElement('canvas');k.width=w;k.height=h;const q=k.getContext('2d');q.drawImage(cv,0,0,w,h);
+ const gr=q.createLinearGradient(0,h*.55,0,h);gr.addColorStop(0,'rgba(4,26,32,0)');gr.addColorStop(1,'rgba(4,26,32,.78)');q.fillStyle=gr;q.fillRect(0,0,w,h);q.fillStyle='#fff';q.font='70px Tenor,serif';q.fillText(STOPS[i].n,44,h-92,w-88);q.font='500 25px Golos,sans-serif';q.fillText(deg(STOPS[i].co[1],'с. ш.','ю. ш.')+', '+deg(STOPS[i].co[0],'в. д.','з. д.'),46,h-46);q.font='38px Tenor,serif';q.textAlign='right';q.fillText('12 ДНЕЙ',w-44,72);
+ size();apply(p,tm);rn.render(sc,cm);return k.toDataURL('image/jpeg',.86)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-shot]');if(!b)return;const i=+b.dataset.shot;if(shots.has(i)){$('#zayavka').scrollIntoView();return}
+ const u=snap(i);shots.set(i,u);if(!calm)$('#flash').animate([{opacity:.85},{opacity:0}],{duration:520,easing:'ease-out'});b.classList.add('done');b.querySelector('span').textContent='Кадр сохранён. К заявке';
+ $('#shots').innerHTML=[...shots].map(([i,u])=>`<a class="shot" href="${u}" download="bali-${i+1}.jpg"><img src="${u}" alt="Кадр: ${STOPS[i].n}"><span>${STOPS[i].n}, скачать</span></a>`).join('');$('#lt').textContent='Ваши кадры ниже, их можно скачать. Менеджер увидит, что вам понравилось, и начнёт разговор с этого.';bubble()});
+})();
+</script>
+</body>
+</html>
