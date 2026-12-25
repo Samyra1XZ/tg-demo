@@ -142,6 +142,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(a==='no'){say(c.no,1);later(()=>{say(c.noc);keys([['Пройти ещё раз','again']])},400)}
   if(a==='again'){const s=k;reset();toPhone()}}
 });
+{const h=location.hash.slice(1);if(h&&Object.hasOwn(K,h))k=h}
 reset();
 </script>
 </body>
